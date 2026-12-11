@@ -1,5 +1,7 @@
 package com.automation.core.config;
 
+import com.automation.core.logger.FrameworkLogger;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
@@ -19,7 +21,10 @@ public final class ConfigReader {
 
             PROPERTIES.load(input);
 
+            FrameworkLogger.info("Configuration loaded successfully");
+
         } catch (IOException e) {
+            FrameworkLogger.error("Unable to load configuration: " + e.getMessage());
             throw new RuntimeException("Unable to load config.properties", e);
         }
     }

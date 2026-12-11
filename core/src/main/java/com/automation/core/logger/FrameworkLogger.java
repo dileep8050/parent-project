@@ -1,11 +1,13 @@
+
 package com.automation.core.logger;
 
-import java.util.logging.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public final class FrameworkLogger {
 
     private static final Logger LOGGER =
-            Logger.getLogger(FrameworkLogger.class.getName());
+            LogManager.getLogger(FrameworkLogger.class);
 
     private FrameworkLogger() {
     }
@@ -15,10 +17,10 @@ public final class FrameworkLogger {
     }
 
     public static void warning(String message) {
-        LOGGER.warning(message);
+        LOGGER.warn(message);
     }
 
     public static void error(String message) {
-        LOGGER.severe(message);
+        LOGGER.error(message);
     }
 }

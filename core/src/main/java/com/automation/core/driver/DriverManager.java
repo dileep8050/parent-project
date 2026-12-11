@@ -1,5 +1,6 @@
 package com.automation.core.driver;
 
+import com.automation.core.logger.FrameworkLogger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -14,6 +15,8 @@ public final class DriverManager {
 
     public static void initDriver(String browser) {
 
+        FrameworkLogger.info("Initializing browser: " + browser);
+
         WebDriver driver = switch (browser.toLowerCase()) {
             case "chrome" -> new ChromeDriver();
             case "firefox" -> new FirefoxDriver();
@@ -22,6 +25,8 @@ public final class DriverManager {
         };
 
         DRIVER.set(driver);
+
+        FrameworkLogger.info(browser + " browser initialized successfully");
     }
 
     public static WebDriver getDriver() {
@@ -31,9 +36,12 @@ public final class DriverManager {
     public static void quitDriver() {
 
         if (DRIVER.get() != null) {
+            FrameworkLogger.info("Quitting browser");
+
             DRIVER.get().quit();
             DRIVER.remove();
+
+            FrameworkLogger.info("Browser quit successfully");
         }
     }
 }
-

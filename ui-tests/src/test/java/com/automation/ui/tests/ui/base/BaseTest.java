@@ -2,6 +2,7 @@ package com.automation.ui.tests.ui.base;
 
 import com.automation.core.config.ConfigReader;
 import com.automation.core.driver.DriverManager;
+import com.automation.core.logger.FrameworkLogger;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -11,20 +12,23 @@ public class BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
 
-        System.out.println("BeforeMethod started");
+        FrameworkLogger.info("BeforeMethod started");
 
         String browser = ConfigReader.getProperty("browser");
 
-        System.out.println("Browser: " + browser);
+        FrameworkLogger.info("Browser: " + browser);
 
         DriverManager.initDriver(browser);
 
-        System.out.println("Driver: " + DriverManager.getDriver());
+        FrameworkLogger.info("Driver initialized: " + DriverManager.getDriver());
     }
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
+
+        FrameworkLogger.info("Closing browser");
         DriverManager.quitDriver();
+        FrameworkLogger.info("Browser closed");
     }
 
     protected WebDriver getDriver() {

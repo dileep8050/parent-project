@@ -1,6 +1,7 @@
 package com.automation.api.base;
 
 import com.automation.core.config.ConfigReader;
+import com.automation.core.logger.FrameworkLogger;
 import io.restassured.RestAssured;
 import org.testng.annotations.BeforeMethod;
 
@@ -12,6 +13,6 @@ public class BaseApiTest {
         RestAssured.baseURI =
                 ConfigReader.getProperty("api.base.url");
 
-        System.out.println("API Base URI: " + RestAssured.baseURI);
+        FrameworkLogger.info("API Base URI: " + RestAssured.baseURI);
     }
 }
